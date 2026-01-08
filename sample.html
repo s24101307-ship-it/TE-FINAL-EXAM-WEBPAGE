@@ -1,0 +1,788 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Lovely Country | Meross C. Baring</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap');
+
+        :root {
+            --fire-glow: 0 0 20px rgba(255, 69, 0, 0.6);
+            --text-fire: 0 0 10px rgba(255, 69, 0, 0.5);
+            --table-border: rgba(255, 69, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #050505;
+            color: #fff;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* Persistent Fire Background */
+        .fire-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #2a0a0a 0%, #050505 100%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .fire-particle {
+            position: absolute;
+            bottom: -20px;
+            background: linear-gradient(to top, #ff4500, #ffd700);
+            border-radius: 50%;
+            opacity: 0.6;
+            filter: blur(4px);
+            animation: rise 6s infinite ease-in;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0) scale(1) translateX(0);
+                opacity: 0.6;
+            }
+
+            50% {
+                transform: translateY(-50vh) scale(1.2) translateX(20px);
+                opacity: 0.4;
+            }
+
+            100% {
+                transform: translateY(-110vh) scale(0.5) translateX(-20px);
+                opacity: 0;
+            }
+        }
+
+        .fire-text {
+            background: linear-gradient(90deg, #ffd700, #ff4500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: var(--text-fire);
+        }
+
+        .nav-link-btn {
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 69, 0, 0.3);
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(5px);
+            white-space: nowrap;
+            color: white;
+            cursor: pointer;
+        }
+
+            .nav-link-btn:hover, .nav-link-btn.active {
+                background: linear-gradient(90deg, #ff4500, #ffd700);
+                color: #000;
+                transform: translateY(-3px);
+                box-shadow: var(--fire-glow);
+                border-color: transparent;
+            }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: rgba(255, 69, 0, 0.1);
+            border: 1px solid rgba(255, 69, 0, 0.5);
+            border-radius: 12px;
+            color: #fff;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+            .social-btn:hover {
+                background: #ff4500;
+                color: #000;
+                box-shadow: var(--fire-glow);
+                transform: scale(1.05);
+            }
+
+        .profile-pic {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid #ff4500;
+            box-shadow: var(--fire-glow);
+            padding: 5px;
+            background: linear-gradient(45deg, #ff4500, #ffd700);
+            overflow: hidden;
+        }
+
+            .profile-pic img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 50%;
+            }
+
+        .fire-icon {
+            width: 50px;
+            height: 50px;
+            filter: drop-shadow(0 0 10px #ff4500);
+            animation: flame-flicker 1.2s infinite alternate ease-in-out;
+        }
+
+        @keyframes flame-flicker {
+            0% {
+                transform: scale(0.9);
+            }
+
+            100% {
+                transform: scale(1.1);
+                filter: drop-shadow(0 0 15px #ffd700);
+            }
+        }
+
+        .profile-pic-sm {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid #ff4500;
+            overflow: hidden;
+            box-shadow: var(--fire-glow);
+            flex-shrink: 0;
+        }
+
+            .profile-pic-sm img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 69, 0, 0.2);
+            padding: 40px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .page-content {
+            display: none;
+            width: 100%;
+            margin-top: 2rem;
+            padding-bottom: 5rem;
+        }
+
+            .page-content.active {
+                display: block;
+            }
+
+        /* Slider Styles */
+        .slider-wrapper {
+            position: relative;
+            width: 100%;
+            margin-top: 3rem;
+            padding: 40px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .slider-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            gap: 30px;
+            padding: 40px calc(50% - 225px);
+            scrollbar-width: none;
+            align-items: center;
+            scroll-snap-type: x mandatory;
+            width: 100%;
+        }
+
+            .slider-container::-webkit-scrollbar {
+                display: none;
+            }
+
+        .memory-photo {
+            flex: 0 0 450px;
+            height: 300px;
+            border-radius: 20px;
+            object-fit: cover;
+            border: 2px solid rgba(255, 69, 0, 0.3);
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            filter: grayscale(80%) brightness(0.6);
+            transform: scale(0.85);
+            scroll-snap-align: center;
+            cursor: pointer;
+        }
+
+            .memory-photo.highlight {
+                transform: scale(1.1);
+                filter: grayscale(0%) brightness(1.1);
+                border: 3px solid #ff4500;
+                box-shadow: 0 0 40px rgba(255, 69, 0, 0.6);
+                z-index: 10;
+            }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 69, 0, 0.4);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+            .slider-btn:hover {
+                background: #ff4500;
+                box-shadow: var(--fire-glow);
+            }
+
+        .slider-prev {
+            left: 20px;
+        }
+
+        .slider-next {
+            right: 20px;
+        }
+
+        .audio-container {
+            margin-top: 20px;
+            background: rgba(255, 69, 0, 0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 69, 0, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        #main-nav-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .sticky-nav-active {
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 69, 0, 0.2);
+        }
+
+        /* Accordion Styles */
+        .accordion-header {
+            cursor: pointer;
+            padding: 1.5rem;
+            background: rgba(255, 69, 0, 0.05);
+            border: 1px solid rgba(255, 69, 0, 0.2);
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            margin-bottom: 10px;
+        }
+
+            .accordion-header:hover {
+                background: rgba(255, 69, 0, 0.15);
+                border-color: #ff4500;
+            }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.3s ease;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 0 0 15px 15px;
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 800px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 69, 0, 0.2);
+            border-top: none;
+            margin-top: -10px;
+            margin-bottom: 10px;
+        }
+
+        .accordion-item.active .accordion-header {
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+            background: rgba(255, 69, 0, 0.2);
+        }
+
+        .chevron {
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .chevron {
+            transform: rotate(180deg);
+        }
+
+        /* History Table Styles */
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2.5rem;
+            border: 1px solid var(--table-border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+            .history-table th {
+                background: rgba(255, 69, 0, 0.2);
+                padding: 15px 20px;
+                text-align: left;
+                text-transform: uppercase;
+                font-size: 0.8rem;
+                letter-spacing: 2px;
+                color: #ff8c00;
+                border-bottom: 2px solid #ff4500;
+            }
+
+            .history-table tr {
+                border-bottom: 1px solid var(--table-border);
+                transition: background 0.3s ease;
+            }
+
+                .history-table tr:nth-child(even) {
+                    background: rgba(255, 255, 255, 0.03);
+                }
+
+                .history-table tr:last-child {
+                    border-bottom: none;
+                }
+
+                .history-table tr:hover {
+                    background: rgba(255, 69, 0, 0.1);
+                }
+
+            .history-table td {
+                padding: 18px 20px;
+                vertical-align: top;
+                line-height: 1.6;
+                color: #e5e7eb;
+            }
+
+                .history-table td:first-child {
+                    width: 30%;
+                    font-weight: 700;
+                    color: #ffffff;
+                    border-right: 1px solid var(--table-border);
+                }
+
+        .table-section-title {
+            padding: 12px 0;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+            .table-section-title .line {
+                height: 1px;
+                flex-grow: 1;
+                background: linear-gradient(90deg, #ff4500, transparent);
+            }
+    </style>
+</head>
+<body>
+
+    <div class="fire-bg" id="fireBg"></div>
+
+    <header class="pt-10 pb-4 text-center animate__animated animate__fadeInDown w-full">
+        <h1 class="text-4xl md:text-5xl font-black fire-text uppercase tracking-widest mb-2">My Lovely Country</h1>
+        <p class="text-orange-400 tracking-[0.4em] font-light italic text-sm">A Tribute to the Philippines</p>
+    </header>
+
+    <div id="main-nav-container">
+        <nav id="nav-bar" class="flex flex-wrap justify-center gap-4 max-w-6xl px-4">
+            <button onclick="navigateTo('home')" class="nav-link-btn active" id="btn-home">Home</button>
+            <button onclick="navigateTo('about')" class="nav-link-btn" id="btn-about">About Me</button>
+            <button onclick="navigateTo('highlights')" class="nav-link-btn" id="btn-highlights">Cebu's Highlights</button>
+            <button onclick="navigateTo('tourist')" class="nav-link-btn" id="btn-tourist">Tourist Spots & History</button>
+        </nav>
+    </div>
+
+    <main id="content-wrapper" class="w-full max-w-4xl px-4">
+        <!-- Home Page -->
+        <section id="page-home" class="page-content active animate__animated animate__fadeIn">
+            <div class="flex flex-col items-center">
+                <div class="flex items-center justify-center gap-6 mb-8">
+                    <svg class="fire-icon" viewBox="0 0 32 32"><path d="M16 2C16 2 11 8.5 11 14.5C11 17.5376 13.2386 20 16 20C18.7614 20 21 17.5376 21 14.5C21 8.5 16 2 16 2Z" fill="#ffd700" /><path d="M16 7C16 7 13 11.5 13 15.5C13 17.433 14.3431 19 16 19C17.6569 19 19 17.433 19 15.5C19 11.5 16 7 16 7Z" fill="#ff4500" /><path d="M16 28C11.5817 28 8 24.4183 8 20C8 16.5 11 13 11 13C11 13 10 15 10 17C10 20.3137 12.6863 23 16 23C19.3137 23 22 20.3137 22 17C22 15 21 13 21 13C21 13 24 16.5 24 20C24 24.4183 20.4183 28 16 28Z" fill="#ff8c00" /></svg>
+                    <div class="profile-pic"><img src="profile.jpg" alt="Meross C. Baring"></div>
+                    <svg class="fire-icon" viewBox="0 0 32 32"><path d="M16 2C16 2 11 8.5 11 14.5C11 17.5376 13.2386 20 16 20C18.7614 20 21 17.5376 21 14.5C21 8.5 16 2 16 2Z" fill="#ffd700" /><path d="M16 7C16 7 13 11.5 13 15.5C13 17.433 14.3431 19 16 19C17.6569 19 19 17.433 19 15.5C19 11.5 16 7 16 7Z" fill="#ff4500" /><path d="M16 28C11.5817 28 8 24.4183 8 20C8 16.5 11 13 11 13C11 13 10 15 10 17C10 20.3137 12.6863 23 16 23C19.3137 23 22 20.3137 22 17C22 15 21 13 21 13C21 13 24 16.5 24 20C24 24.4183 20.4183 28 16 28Z" fill="#ff8c00" /></svg>
+                </div>
+                <div class="text-center mb-6">
+                    <h2 class="text-3xl font-black mb-1 uppercase">Meross C. Baring</h2>
+                    <p class="text-orange-500 font-mono font-bold">白美玲 (S24101307)</p>
+                </div>
+                <div class="audio-container mb-12">
+                    <span class="text-orange-400 font-bold text-xs uppercase tracking-widest">Theme Song</span>
+                    <audio controls class="h-8">
+                        <source src="song.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+            </div>
+            <div class="glass-card text-center animate__animated animate__fadeInUp">
+                <h3 class="text-3xl font-black fire-text mb-8 uppercase">Welcome to My Website</h3>
+                <div class="space-y-6 text-gray-200 leading-relaxed text-lg">
+                    <p>Hello! My name is <strong>Meross C. Baring (白美玲)</strong>, an Information Management student from San Fernando, Cebu, Philippines, currently studying in Kaohsiung, Taiwan. I am excited to share my journey and the rich culture of my homeland with you.</p>
+                    <p>This website is a personal and academic project created to showcase the beauty, culture, history, and traditions of the Philippines, with a special focus on my hometown, Cebu—known as the <em>“Queen City of the South.”</em> As an international student, I wanted to build a bridge between my roots and my current studies, utilizing the digital skills I've gained to celebrate the place I call home.</p>
+                    <p>Whether you're curious about our historical landmarks like Magellan's Cross, the world-famous Cebu Lechon, or the vibrant energy of the Sinulog Festival, I hope this site provides you with a glimpse into why the Philippines is truly unique.</p>
+                    <p>No matter where I am, <strong>Cebu will always be my home</strong>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Me Page -->
+        <section id="page-about" class="page-content">
+            <div class="animate__animated animate__fadeIn space-y-10">
+                <div class="glass-card">
+                    <h2 class="text-3xl font-black fire-text mb-8 text-center uppercase">Personal Profile</h2>
+                    <div class="flex flex-col md:flex-row items-center gap-10 mb-10">
+                        <div class="profile-pic-sm"><img src="profile.jpg"></div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 text-xl text-gray-300 w-full">
+                            <p><strong>Name:</strong> Meross C. Baring - 白美玲</p>
+                            <p><strong>ID:</strong> S24101307</p>
+                            <p><strong>Age:</strong> 20</p>
+                            <p><strong>Gender:</strong> Female</p>
+                            <p><strong>Education:</strong> Information Management</p>
+                            <p><strong>Hometown:</strong> San Fernando, Cebu, Philippines</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-6 border-t border-orange-500/20 pt-8">
+                        <a href="https://www.instagram.com/merossmyl_20?igsh=MTRjYWtudDVvdWMwdQ%3D%3D&utm_source=qr" target="_blank" class="social-btn">Instagram</a>
+                        <a href="https://www.facebook.com/share/1NEkhPz2D6/?mibextid=wwXIfr" target="_blank" class="social-btn">Facebook</a>
+                    </div>
+                </div>
+
+                <div class="glass-card leading-relaxed text-gray-200">
+                    <h3 class="text-2xl font-black fire-text mb-8 border-b border-orange-500/30 pb-4 uppercase">PH Sinulog Self-Introduction</h3>
+                    <div class="space-y-6 text-lg">
+                        <p>Before introducing myself, I would like to share a part of my life growing up in the Philippines—specifically in Cebu, a place rich in history, culture, and natural beauty. Known as the <strong>“Queen City of the South,”</strong> Cebu is one of the oldest cities in the country and played a significant role in Philippine history. Important landmarks such as Magellan’s Cross and the Basilica Minore del Santo Niño reflect the deep historical roots of the province and its influence on Filipino identity.</p>
+                        <p>Hello everyone, my name is <strong>Meross Baring</strong>. I am from San Fernando, Cebu, Philippines, a province famous for the vibrant <strong>Sinulog Festival</strong>, which symbolizes faith, unity, and resilience. Sinulog is more than a celebration—it represents Cebu’s rich cultural heritage and strong community spirit. Experiencing this festival while growing up strengthened my pride as a Cebuano and deepened my love for Filipino culture.</p>
+                        <p>Cebu is also well known for its breathtaking tourist destinations. From the white-sand beaches and crystal-clear waters of Bantayan Island, the majestic Kawasan Falls, the marine life of Moalboal, to the whale sharks of Oslob, Cebu offers a wide range of natural wonders that attract visitors from around the world.</p>
+                        <p>Food plays an important role in Cebuano culture. Dishes such as <strong>Cebu lechon</strong> highlight the importance of family, celebration, and togetherness. Today, I am currently living in Kaohsiung, Taiwan as an international student taking up the Information Management course. I created this website as a way to combine what I am learning with what I love—by using technology to showcase my beloved country.</p>
+                        <div class="p-6 bg-orange-500/10 border-l-4 border-orange-500 rounded-r-xl italic">
+                            "This website serves as both a personal project and a tribute to the Philippines. No matter where I am, Cebu will always be my home. The lessons I learned growing up—hard work, patience, humility, and perseverance—continue to guide me as I move forward."
+                        </div>
+                    </div>
+
+                    <div class="mt-12 overflow-visible">
+                        <h4 class="text-xl font-bold fire-text mb-4 uppercase text-center">My Memories in Cebu</h4>
+                        <div class="slider-wrapper">
+                            <button class="slider-btn slider-prev" onclick="scrollSlider(-480)">❮</button>
+                            <div class="slider-container" id="memorySlider">
+                                <img src="beach.jpg" class="memory-photo" alt="Beach Memory" onclick="snapTo(this)">
+                                <img src="family.jpg" class="memory-photo" alt="Family Memory" onclick="snapTo(this)">
+                                <img src="guanzon.jpg" class="memory-photo" alt="Guanzon Memory" onclick="snapTo(this)">
+                                <img src="lake.jpg" class="memory-photo" alt="Lake Memory" onclick="snapTo(this)">
+                            </div>
+                            <button class="slider-btn slider-next" onclick="scrollSlider(480)">❯</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Highlights Page -->
+        <section id="page-highlights" class="page-content">
+            <div class="glass-card">
+                <h2 class="text-3xl font-black fire-text mb-8 text-center uppercase">Cebu's Highlights</h2>
+
+                <div class="aspect-video bg-black/40 rounded-2xl overflow-hidden border border-orange-500/20 mb-12">
+                    <video controls class="w-full h-full object-cover">
+                        <source src="cebu.mp4" type="video/mp4">
+                    </video>
+                </div>
+
+                <h3 class="text-2xl font-bold fire-text mb-6 uppercase text-center">Cebuano Delicacies</h3>
+
+                <div id="food-accordion" class="space-y-4">
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span class="font-bold text-orange-400 uppercase tracking-wider">1. Cebu Lechon</span>
+                            <span class="chevron">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="flex flex-col md:flex-row gap-6">
+                                <img src="lechon.jpg" alt="Cebu Lechon" class="w-full md:w-1/3 rounded-xl object-cover h-40">
+                                <p class="text-gray-300">Cebu Lechon is famously called the "best pig in the world." Unlike other versions, Cebu's lechon is stuffed with herbs like lemongrass, star anise, and green onions, making it so flavorful that it doesn't need any sauce. The skin is prized for its perfect, glass-like crunch.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span class="font-bold text-orange-400 uppercase tracking-wider">2. Dried Mangoes</span>
+                            <span class="chevron">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="flex flex-col md:flex-row gap-6">
+                                <img src="dried mango.jpg" alt="Dried Mangoes" class="w-full md:w-1/3 rounded-xl object-cover h-40">
+                                <p class="text-gray-300">A signature pasalubong (souvenir), Cebu's dried mangoes are world-renowned. Made from the sweetest Philippine Carabao mangoes, they are sun-dried to a chewy perfection, balancing a natural tanginess with a sweet glaze.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span class="font-bold text-orange-400 uppercase tracking-wider">3. Danggit</span>
+                            <span class="chevron">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="flex flex-col md:flex-row gap-6">
+                                <img src="danggit.jpg" alt="Danggit" class="w-full md:w-1/3 rounded-xl object-cover h-40">
+                                <p class="text-gray-300">A staple Cebuano breakfast! Danggit are small, salted, sun-dried rabbitfish that become incredibly crispy when fried. Best enjoyed with garlic rice and spicy vinegar.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span class="font-bold text-orange-400 uppercase tracking-wider">4. Otap</span>
+                            <span class="chevron">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="flex flex-col md:flex-row gap-6">
+                                <img src="otap.webp" alt="Otap" class="w-full md:w-1/3 rounded-xl object-cover h-40">
+                                <p class="text-gray-300">Otap is an oval-shaped puff pastry cookie that is incredibly flaky and brittle. It's dusted with granulated sugar and has a distinct toasted flavor.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span class="font-bold text-orange-400 uppercase tracking-wider">5. Puso (Hanging Rice)</span>
+                            <span class="chevron">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="flex flex-col md:flex-row gap-6">
+                                <img src="puso rice.webp" alt="Puso Rice" class="w-full md:w-1/3 rounded-xl object-cover h-40">
+                                <p class="text-gray-300">Puso consists of rice wrapped and cooked inside a heart-shaped pouch of woven coconut leaves. Perfect portable companion for street food.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span class="font-bold text-orange-400 uppercase tracking-wider">6. Chorizo de Cebu</span>
+                            <span class="chevron">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="flex flex-col md:flex-row gap-6">
+                                <img src="chorizo de cebu.jpg" alt="Chorizo de Cebu" class="w-full md:w-1/3 rounded-xl object-cover h-40">
+                                <p class="text-gray-300">Cebu's take on the Spanish sausage is distinctly red, round, and sweet. These pork sausages are usually grilled until caramelized.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tourist Spots & History -->
+        <section id="page-tourist" class="page-content">
+            <div class="space-y-8 animate__animated animate__fadeIn">
+                <div class="glass-card">
+                    <h2 class="text-3xl font-black fire-text mb-6 text-center uppercase">History of Cebu</h2>
+                    <div class="text-gray-200 leading-relaxed space-y-4 mb-10 p-6 bg-white/5 rounded-2xl border-l-4 border-orange-500">
+                        <p>Cebu's history is defined by its role as the "Cradle of Christianity" in the Philippines after Ferdinand Magellan's arrival in 1521, bringing Catholicism, marked by the baptism of local royalty and the gift of the Santo Niño image, which evolved into the Sinulog Festival.</p>
+                    </div>
+
+                    <div class="table-section-title">
+                        <h3 class="text-lg font-bold text-white uppercase tracking-wider">Pre-Colonial Era</h3>
+                        <div class="line"></div>
+                    </div>
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Historical Detail</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Indigenous Beliefs</td>
+                                <td>The original inhabitants practiced indigenous animist traditions involving the worship of nature and ancestors.</td>
+                            </tr>
+                            <tr>
+                                <td>Sugbu</td>
+                                <td>The local name for Cebu was "Sugbu," meaning "to wade," which is still preserved in the traditional Sinulog dance.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="table-section-title">
+                        <h3 class="text-lg font-bold text-white uppercase tracking-wider">Spanish Era</h3>
+                        <div class="line"></div>
+                    </div>
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Event</th>
+                                <th>Impact & Significance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Magellan's Arrival</td>
+                                <td>1521 landing in Cebu led to the first Christian baptism for Rajah Humabon and his kingdom.</td>
+                            </tr>
+                            <tr>
+                                <td>The Santo Niño</td>
+                                <td>Magellan gifted the Child Jesus statue to Queen Juana, becoming the foundation of the Sinulog tradition.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="glass-card">
+                    <h2 class="text-3xl font-black fire-text mb-6 text-center uppercase">Major Festivals</h2>
+                    <div class="space-y-6">
+                        <div class="bg-white/5 p-6 rounded-2xl border border-orange-500/20">
+                            <h4 class="text-xl font-bold text-orange-400 mb-2">Sinulog Festival (Cebu City, January)</h4>
+                            <p class="text-gray-300">A massive event combining solemn processes with lively street parties, showcasing faith and artistic expression.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <h2 class="text-3xl font-black fire-text mb-6 text-center uppercase">Must-Visit Destinations</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                        <div class="bg-white/5 rounded-2xl overflow-hidden border border-orange-500/20 group">
+                            <img src="kawasan.jpg" alt="Kawasan Falls" class="w-full h-48 object-cover transition-transform group-hover:scale-110">
+                            <div class="p-4 bg-black/40"><p class="font-bold text-orange-400 uppercase tracking-widest text-sm">Kawasan Falls</p></div>
+                        </div>
+                        <div class="bg-white/5 rounded-2xl overflow-hidden border border-orange-500/20 group">
+                            <img src="bantayan.jpg" alt="Bantayan Island" class="w-full h-48 object-cover transition-transform group-hover:scale-110">
+                            <div class="p-4 bg-black/40"><p class="font-bold text-orange-400 uppercase tracking-widest text-sm">Bantayan Island</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="w-full py-10 text-center text-gray-500 text-xs tracking-widest uppercase">
+        <p>© 2026 Meross C. Baring | S24101307</p>
+    </footer>
+
+    <script>
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-link-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('page-' + pageId).classList.add('active');
+            document.getElementById('btn-' + pageId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (pageId === 'about') {
+                setTimeout(() => {
+                    const slider = document.getElementById('memorySlider');
+                    const first = slider.querySelector('.memory-photo');
+                    if (first) snapTo(first);
+                    updateSliderHighlights();
+                }, 100);
+            }
+        }
+
+        const slider = document.getElementById('memorySlider');
+
+        function scrollSlider(amount) {
+            slider.scrollBy({ left: amount, behavior: 'smooth' });
+        }
+
+        function snapTo(element) {
+            const containerCenter = slider.offsetWidth / 2;
+            const elementCenter = element.offsetLeft + (element.offsetWidth / 2);
+            const scrollPos = elementCenter - containerCenter;
+
+            slider.scrollTo({
+                left: scrollPos,
+                behavior: 'smooth'
+            });
+        }
+
+        function updateSliderHighlights() {
+            const photos = slider.querySelectorAll('.memory-photo');
+            const sliderRect = slider.getBoundingClientRect();
+            const centerX = sliderRect.left + (sliderRect.width / 2);
+
+            let closest = null;
+            let minDistance = Infinity;
+
+            photos.forEach(photo => {
+                const rect = photo.getBoundingClientRect();
+                const photoCenter = rect.left + (rect.width / 2);
+                const distance = Math.abs(centerX - photoCenter);
+
+                if (distance < minDistance) {
+                    minDistance = distance;
+                    closest = photo;
+                }
+                photo.classList.remove('highlight');
+            });
+
+            if (closest && minDistance < 250) {
+                closest.classList.add('highlight');
+            }
+        }
+
+        slider.addEventListener('scroll', updateSliderHighlights);
+
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            const isActive = item.classList.contains('active');
+            document.querySelectorAll('.accordion-item').forEach(el => el.classList.remove('active'));
+            if (!isActive) item.classList.add('active');
+        }
+
+        function createFireParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'fire-particle';
+            const size = Math.random() * 10 + 2;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.getElementById('fireBg').appendChild(particle);
+            setTimeout(() => particle.remove(), 7000);
+        }
+        setInterval(createFireParticle, 300);
+
+        window.onscroll = () => {
+            const nav = document.getElementById('main-nav-container');
+            if (window.pageYOffset > 50) nav.classList.add('sticky-nav-active');
+            else nav.classList.remove('sticky-nav-active');
+        };
+
+        window.onload = () => {
+            updateSliderHighlights();
+            const first = slider.querySelector('.memory-photo');
+            if (first) snapTo(first);
+        };
+    </script>
+</body>
+</html>
